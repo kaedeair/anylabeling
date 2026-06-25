@@ -56,20 +56,21 @@ class LabelingWidget(LabelDialog):
     next_files_changed = QtCore.pyqtSignal(list)
 
     def __init__(
-        self,
-        parent=None,
-        config=None,
-        filename=None,
-        output=None,
-        output_file=None,
-        output_dir=None,
+            self,
+            parent=None,
+            config=None,
+            filename=None,
+            output=None,
+            output_file=None,
+            output_dir=None,
+            export_dir=None,
     ):
         self.parent = parent
         if output is not None:
             logger.warning("argument output is deprecated, use output_file instead")
             if output_file is None:
                 output_file = output
-
+        self.export_dir = export_dir
         self.filename = None
         self.image_path = None
         self.image_data = None
@@ -138,9 +139,9 @@ class LabelingWidget(LabelDialog):
         self.last_open_dir = None
 
         features = (
-            QtWidgets.QDockWidget.DockWidgetFeature.DockWidgetClosable
-            | QtWidgets.QDockWidget.DockWidgetFeature.DockWidgetFloatable
-            | QtWidgets.QDockWidget.DockWidgetFeature.DockWidgetMovable
+                QtWidgets.QDockWidget.DockWidgetFeature.DockWidgetClosable
+                | QtWidgets.QDockWidget.DockWidgetFeature.DockWidgetFloatable
+                | QtWidgets.QDockWidget.DockWidgetFeature.DockWidgetMovable
         )
 
         # Apply dock title styling
@@ -1089,17 +1090,18 @@ class LabelingWidget(LabelDialog):
 
         # Apply styling for tools dock with visible handle
         tools_dock_style = (
-            "QDockWidget {"
-            f"background-color: {AppTheme.get_color('dock_title_bg')};"
-            "border: none;"
-            "}"
-            "QDockWidget::title {"
-            "text-align: center;"
-            "background-color: " + AppTheme.get_color("dock_title_bg") + ";"
-            "color: " + AppTheme.get_color("dock_title_text") + ";"
-            "border-radius: 4px;"
-            "margin-bottom: 2px;"
-            "}"
+                "QDockWidget {"
+                f"background-color: {AppTheme.get_color('dock_title_bg')};"
+                "border: none;"
+                "}"
+                "QDockWidget::title {"
+                "text-align: center;"
+                "background-color: " + AppTheme.get_color("dock_title_bg") + ";"
+                                                                             "color: " + AppTheme.get_color(
+            "dock_title_text") + ";"
+                                 "border-radius: 4px;"
+                                 "margin-bottom: 2px;"
+                                 "}"
         )
         self.tools_dock.setStyleSheet(tools_dock_style)
 
@@ -1441,12 +1443,12 @@ class LabelingWidget(LabelDialog):
         self.actions.delete.setEnabled(not drawing)
 
     def toggle_draw_mode(
-        self, edit=True, create_mode="rectangle", disable_auto_labeling=True
+            self, edit=True, create_mode="rectangle", disable_auto_labeling=True
     ):
         # Disable auto labeling if needed
         if (
-            disable_auto_labeling
-            and self.auto_labeling_widget.auto_labeling_mode != AutoLabelingMode.NONE
+                disable_auto_labeling
+                and self.auto_labeling_widget.auto_labeling_mode != AutoLabelingMode.NONE
         ):
             self.clear_auto_labeling_marks()
             self.auto_labeling_widget.set_auto_labeling_mode(None)
@@ -1731,9 +1733,9 @@ class LabelingWidget(LabelDialog):
             label_id += self._config["shift_auto_shape_color"]
             return LABEL_COLORMAP[label_id % len(LABEL_COLORMAP)]
         if (
-            self._config["shape_color"] == "manual"
-            and self._config["label_colors"]
-            and label in self._config["label_colors"]
+                self._config["shape_color"] == "manual"
+                and self._config["label_colors"]
+                and label in self._config["label_colors"]
         ):
             return self._config["label_colors"][label]
         if self._config["default_shape_color"]:
@@ -1825,11 +1827,11 @@ class LabelingWidget(LabelDialog):
             format_shape(item.shape())
             for item in self.label_list
             if item.shape().label
-            not in [
-                AutoLabelingMode.OBJECT,
-                AutoLabelingMode.ADD,
-                AutoLabelingMode.REMOVE,
-            ]
+               not in [
+                   AutoLabelingMode.OBJECT,
+                   AutoLabelingMode.ADD,
+                   AutoLabelingMode.REMOVE,
+               ]
         ]
         flags = {}
         for i in range(self.flag_widget.count()):
@@ -1924,9 +1926,9 @@ class LabelingWidget(LabelDialog):
         ]:
             text = self.canvas.shapes[-1].label
         elif (
-            self._config["display_label_popup"]
-            or not text
-            or self.canvas.shapes[-1].label == AutoLabelingMode.OBJECT
+                self._config["display_label_popup"]
+                or not text
+                or self.canvas.shapes[-1].label == AutoLabelingMode.OBJECT
         ):
             last_label = self.find_last_label()
             if self._config["auto_use_last_label"] and last_label:
@@ -2112,7 +2114,7 @@ class LabelingWidget(LabelDialog):
 
         # Changing file_list_widget loads file
         if filename in self.image_list and (
-            self.file_list_widget.currentRow() != self.image_list.index(filename)
+                self.file_list_widget.currentRow() != self.image_list.index(filename)
         ):
             self.file_list_widget.setCurrentRow(self.image_list.index(filename))
             self.file_list_widget.repaint()
@@ -2247,9 +2249,9 @@ class LabelingWidget(LabelDialog):
     # QT Overload
     def resizeEvent(self, _):
         if (
-            self.canvas
-            and not self.image.isNull()
-            and self.zoom_mode != self.MANUAL_ZOOM
+                self.canvas
+                and not self.image.isNull()
+                and self.zoom_mode != self.MANUAL_ZOOM
         ):
             self.adjust_scale()
 
@@ -2340,7 +2342,7 @@ class LabelingWidget(LabelDialog):
     def open_prev_image(self, _value=False):
         keep_prev = self._config["keep_prev"]
         if QtWidgets.QApplication.keyboardModifiers() == (
-            Qt.KeyboardModifier.ControlModifier | Qt.KeyboardModifier.ShiftModifier
+                Qt.KeyboardModifier.ControlModifier | Qt.KeyboardModifier.ShiftModifier
         ):
             self._config["keep_prev"] = True
             save_config(self._config)
@@ -2369,7 +2371,7 @@ class LabelingWidget(LabelDialog):
     def open_next_image(self, _value=False, load=True):
         keep_prev = self._config["keep_prev"]
         if QtWidgets.QApplication.keyboardModifiers() == (
-            Qt.KeyboardModifier.ControlModifier | Qt.KeyboardModifier.ShiftModifier
+                Qt.KeyboardModifier.ControlModifier | Qt.KeyboardModifier.ShiftModifier
         ):
             self._config["keep_prev"] = True
             save_config(self._config)
@@ -2627,7 +2629,7 @@ class LabelingWidget(LabelDialog):
             "You are about to permanently delete {} polygons, proceed anyway?"
         ).format(len(self.canvas.selected_shapes))
         if yes == QtWidgets.QMessageBox.warning(
-            self, self.tr("Attention"), msg, yes | no, yes
+                self, self.tr("Attention"), msg, yes | no, yes
         ):
             self.remove_labels(self.canvas.delete_selected())
             self.set_dirty()
@@ -2801,11 +2803,11 @@ class LabelingWidget(LabelDialog):
             shape
             for shape in self.canvas.shapes
             if shape.label
-            not in [
-                AutoLabelingMode.OBJECT,
-                AutoLabelingMode.ADD,
-                AutoLabelingMode.REMOVE,
-            ]
+               not in [
+                   AutoLabelingMode.OBJECT,
+                   AutoLabelingMode.ADD,
+                   AutoLabelingMode.REMOVE,
+               ]
         ]
         self.canvas.update()
 
@@ -2951,11 +2953,11 @@ class LabelingWidget(LabelDialog):
         current_dir = None
         if self.filename:
             current_dir = osp.dirname(self.filename)
-        elif self.output_dir:
+        if self.output_dir:
             current_dir = self.output_dir
 
         # Create and show export dialog
-        dialog = ExportDialog(self, current_dir)
+        dialog = ExportDialog(self, current_dir, self.output_dir, self.export_dir)
         dialog.exec()
 
     def toggle_tools(self):
@@ -3038,9 +3040,9 @@ class LabelingWidget(LabelDialog):
         try:
             config = get_config()
             if (
-                "ui" in config
-                and isinstance(config["ui"], dict)
-                and "dock_state" in config["ui"]
+                    "ui" in config
+                    and isinstance(config["ui"], dict)
+                    and "dock_state" in config["ui"]
             ):
                 del config["ui"]["dock_state"]
                 save_config(config)
@@ -3122,10 +3124,10 @@ class LabelingWidget(LabelDialog):
 
         # Check if we have a valid dock state in config
         has_dock_state = (
-            "ui" in config
-            and isinstance(config["ui"], dict)
-            and "dock_state" in config["ui"]
-            and config["ui"]["dock_state"]
+                "ui" in config
+                and isinstance(config["ui"], dict)
+                and "dock_state" in config["ui"]
+                and config["ui"]["dock_state"]
         )
 
         if not has_dock_state:
@@ -3198,9 +3200,9 @@ class LabelingWidget(LabelDialog):
             logger.warning(f"✗ Error restoring dock state: {e}")
             # If there was an error, delete the invalid state
             if (
-                "ui" in config
-                and isinstance(config["ui"], dict)
-                and "dock_state" in config["ui"]
+                    "ui" in config
+                    and isinstance(config["ui"], dict)
+                    and "dock_state" in config["ui"]
             ):
                 del config["ui"]["dock_state"]
                 save_config(config)
@@ -3213,8 +3215,8 @@ class LabelingWidget(LabelDialog):
 
         # If dock is moved to top or bottom areas, use horizontal layout
         if (
-            area == Qt.DockWidgetArea.TopDockWidgetArea
-            or area == Qt.DockWidgetArea.BottomDockWidgetArea
+                area == Qt.DockWidgetArea.TopDockWidgetArea
+                or area == Qt.DockWidgetArea.BottomDockWidgetArea
         ):
             self.tools.setOrientation(Qt.Orientation.Horizontal)
             # Adjust dock height for horizontal layout - including space for title bar

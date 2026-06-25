@@ -46,6 +46,14 @@ def main():
             "recognized as file, else as directory)"
         ),
     )
+
+    parser.add_argument(
+        "--export",
+        help=(
+            "export directory for yolo format annotations. "
+        ),
+    )
+
     default_config_file = os.path.join(os.path.expanduser("~"), ".anylabelingrc")
     parser.add_argument(
         "--config",
@@ -163,6 +171,7 @@ def main():
 
     output_file = None
     output_dir = None
+    export_dir = config_from_args.pop("export")
     if output is not None:
         if output.endswith(".json"):
             output_file = output
@@ -210,6 +219,7 @@ def main():
         filename=filename,
         output_file=output_file,
         output_dir=output_dir,
+        export_dir=export_dir,
     )
 
     if reset_config:

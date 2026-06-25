@@ -192,7 +192,7 @@ class ExportWorker(QRunnable):
         else:
             if self.export_format == "yolo":
                 # For YOLO, we don't preserve subdirectories since it uses a flat structure
-                return osp.join(self.output_dir, "labels", base_name + ".txt")
+                return osp.join(self.output_dir, base_name + ".txt")
             elif self.export_format == "pascal_voc":
                 # For Pascal VOC, preserve subdirectories
                 if subdir:
@@ -216,10 +216,6 @@ class ExportWorker(QRunnable):
 
         labels = sorted(list(all_labels))
         label_map = {label: i for i, label in enumerate(labels)}
-
-        # Save label map
-        with open(osp.join(self.output_dir, "classes.txt"), "w") as f:
-            f.write("\n".join(labels))
 
         # Export annotations
         for split, json_files in json_files_by_split.items():
@@ -257,36 +253,6 @@ class ExportWorker(QRunnable):
                     output_path,
                     export_mode=self.yolo_export_mode,
                 )
-
-                # Copy image file
-                image_path = self._get_corresponding_image_file(json_data, json_file)
-                if image_path:
-                    import shutil
-
-                    # Get file name and extension for the image
-                    img_name, img_ext = osp.splitext(osp.basename(image_path))
-
-                    # Generate a random name if requested
-                    output_img_name = osp.basename(image_path)
-                    if self.use_random_names:
-                        # Extract base_name from the output_path
-                        random_base = osp.splitext(osp.basename(output_path))[0]
-                        output_img_name = random_base + img_ext
-
-                    if self.split_data:
-                        image_output_path = osp.join(
-                            self.output_dir,
-                            split,
-                            "images",
-                            output_img_name,
-                        )
-                    else:
-                        image_output_path = osp.join(
-                            self.output_dir,
-                            "images",
-                            output_img_name,
-                        )
-                    shutil.copy2(image_path, image_output_path)
 
     def _export_pascal_voc(self, json_files_by_split):
         """Export annotations to Pascal VOC format."""

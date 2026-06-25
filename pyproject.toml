@@ -95,3 +95,8 @@ ignore = [
 [tool.ruff.lint.per-file-ignores]
 # Test files may use star imports and assert statements freely
 "tests/*" = ["F401", "F811"]
+
+[dependency-groups]
+dev = [
+    "pyinstaller>=6.21.0",
+]

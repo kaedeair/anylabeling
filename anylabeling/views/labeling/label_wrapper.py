@@ -16,6 +16,7 @@ class LabelingWrapper(QWidget):
         output=None,
         output_file=None,
         output_dir=None,
+        export_dir=None,
     ):
         super().__init__()
         self.parent = parent
@@ -28,6 +29,7 @@ class LabelingWrapper(QWidget):
             output=output,
             output_file=output_file,
             output_dir=output_dir,
+            export_dir=export_dir,
         )
 
         # Create the main layout and put labeling into

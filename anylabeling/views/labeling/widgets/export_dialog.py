@@ -27,11 +27,11 @@ from ..utils.export_worker import ExportWorker
 class ExportDialog(QDialog):
     """Dialog for exporting annotations to different formats."""
 
-    def __init__(self, parent=None, current_folder=None):
+    def __init__(self, parent=None, current_folder=None,source_folder=None,export_folder=None):
         super().__init__(parent)
         self.current_folder = current_folder
-        self.source_folder = current_folder
-        self.output_folder = None
+        self.source_folder = source_folder
+        self.output_folder = export_folder
         self.thread_pool = QThreadPool()
         self.export_worker = None
         self.setWindowTitle(self.tr("Export Annotations"))
@@ -90,8 +90,11 @@ class ExportDialog(QDialog):
         source_group.setLayout(source_layout)
 
         self.current_folder_radio = QRadioButton(self.tr("Current Folder"))
-        self.current_folder_radio.setChecked(True)
         self.select_folder_radio = QRadioButton(self.tr("Select Folder"))
+        if self.current_folder is None:
+            self.current_folder_radio.setChecked(True)
+        else:
+            self.select_folder_radio.setChecked(True)
         self.source_button_group = QButtonGroup()
         self.source_button_group.addButton(self.current_folder_radio)
         self.source_button_group.addButton(self.select_folder_radio)
@@ -103,6 +106,7 @@ class ExportDialog(QDialog):
         self.source_folder_edit = QLineEdit()
         self.source_folder_edit.setReadOnly(True)
         self.source_folder_edit.setEnabled(False)
+        self.source_folder_edit.setText(self.source_folder or "")
         select_folder_layout.addWidget(self.source_folder_edit)
         self.source_browse_button = QPushButton(self.tr("Browse..."))
         self.source_browse_button.setEnabled(False)
@@ -124,6 +128,7 @@ class ExportDialog(QDialog):
 
         self.output_folder_edit = QLineEdit()
         self.output_folder_edit.setReadOnly(True)
+        self.output_folder_edit.setText(self.output_folder or "")
         output_layout.addWidget(self.output_folder_edit)
         self.output_browse_button = QPushButton(self.tr("Browse..."))
         output_layout.addWidget(self.output_browse_button)
