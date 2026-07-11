@@ -17,6 +17,7 @@ class MainWindow(QMainWindow):
         output=None,
         output_file=None,
         output_dir=None,
+        export_dir=None,
     ):
         super().__init__()
         self.app = app
@@ -34,6 +35,7 @@ class MainWindow(QMainWindow):
             output=output,
             output_file=output_file,
             output_dir=output_dir,
+            export_dir=export_dir,
         )
         main_layout.addWidget(self.labeling_widget)
         widget = QWidget()

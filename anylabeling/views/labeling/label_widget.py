@@ -63,13 +63,14 @@ class LabelingWidget(LabelDialog):
         output=None,
         output_file=None,
         output_dir=None,
+        export_dir=None,
     ):
         self.parent = parent
         if output is not None:
             logger.warning("argument output is deprecated, use output_file instead")
             if output_file is None:
                 output_file = output
-
+        self.export_dir = export_dir
         self.filename = None
         self.image_path = None
         self.image_data = None
@@ -2904,11 +2905,11 @@ class LabelingWidget(LabelDialog):
         current_dir = None
         if self.filename:
             current_dir = osp.dirname(self.filename)
-        elif self.output_dir:
+        if self.output_dir:
             current_dir = self.output_dir
 
         # Create and show export dialog
-        dialog = ExportDialog(self, current_dir)
+        dialog = ExportDialog(self, current_dir, self.output_dir, self.export_dir)
         dialog.exec_()
 
     def toggle_tools(self):
