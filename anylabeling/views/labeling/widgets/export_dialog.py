@@ -89,7 +89,7 @@ class ExportDialog(QDialog):
 
         # Add recursive search option
         self.recursive_check = QCheckBox(self.tr("Search recursively in subfolders"))
-        self.recursive_check.setChecked(True)
+        self.recursive_check.setChecked(False)
         source_layout.addWidget(self.recursive_check)
 
         layout.addWidget(source_group)
