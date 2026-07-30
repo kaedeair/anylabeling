@@ -105,7 +105,7 @@ class ExportWorker(QRunnable):
     def _load_json_file(self, json_file):
         """Load a JSON annotation file."""
         try:
-            with open(osp.join(self.input_dir, json_file), "r") as f:
+            with open(osp.join(self.input_dir, json_file), "r",encoding='utf-8') as f:
                 return json.load(f)
         except Exception as e:
             self.signals.error.emit(f"Error loading {json_file}: {str(e)}")
