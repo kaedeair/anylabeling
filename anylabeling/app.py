@@ -158,6 +158,7 @@ def main():
     output = config_from_args.pop("output")
     config_file_or_yaml = config_from_args.pop("config")
     theme = config_from_args.pop("theme")
+    export_dir = config_from_args.pop("export")
     anylabeling_config.current_config_file = config_file_or_yaml
     config = get_config(config_file_or_yaml, config_from_args)
 
@@ -171,7 +172,6 @@ def main():
 
     output_file = None
     output_dir = None
-    export_dir = config_from_args.pop("export")
     if output is not None:
         if output.endswith(".json"):
             output_file = output
