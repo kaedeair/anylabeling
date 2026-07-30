@@ -488,9 +488,6 @@ class ExportWorker(QRunnable):
             # Create output directory if it doesn't exis
             os.makedirs(self.output_dir, exist_ok=True)
 
-            # Create split directories if needed
-            self._create_split_dirs()
-
             # Get all JSON files
             json_files = self._get_json_files()
             if not json_files:
